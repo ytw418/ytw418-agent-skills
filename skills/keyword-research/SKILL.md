@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: keyword-research
 description: Maps what people search for and ask about a business as a topic map rather than a 5,000-row keyword list, using free autocomplete and Search Console first, covering both Google searches and the questions people put to AI assistants, going deep only on the topics worth acting on, and ending in ready-to-write briefs. Use when planning content, choosing what to write about, finding content gaps, or building an SEO and AI-search plan, for an online business or a local one.
 when_to_use: keyword research for X, content strategy for X, what should I write about, what topics should I cover, SEO strategy, topic clusters, topic map, content gaps, competitor keywords, content plan, what do people search for in my industry, what questions do customers ask about X

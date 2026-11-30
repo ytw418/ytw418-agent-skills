@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: site-audit
 description: Crawls a website the way Google and the AI crawlers see it and returns a short, ranked fix list in plain words. It covers pages blocked from Google, noindex and canonical mistakes, AI crawlers blocked in robots.txt or at the CDN, sitemap health, broken links, duplicate and thin pages, Core Web Vitals from Google's free PageSpeed API, and the content signals that make a page worth citing. Use for a technical SEO audit, when pages aren't showing up on Google, to check whether AI crawlers can reach the site, or to re-check a site after fixes and see what changed.
 when_to_use: technical seo audit, site audit, crawl my site, check my robots.txt, is google indexing my pages, why aren't my pages indexed, are AI crawlers blocked, is GPTBot blocked, broken links on my site, core web vitals, page speed check, check my sitemap, noindex check, duplicate pages on my site, technical seo health check, re-audit my site, what changed since the last audit
