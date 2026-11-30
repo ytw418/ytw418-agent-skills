@@ -16,3 +16,36 @@ paseo-committee
 paseo-handoff
 paseo-help
 paseo-plugin
+
+# 2026-11-30 30일 동안 안 쓴 스킬(토큰 절약, 필요하면 줄을 지우고 sync-skills.sh)
+bredy-cs-docs
+
+# 2026-11-30 30일 동안 안 쓴 스킬(토큰 절약, 필요하면 줄을 지우고 sync-skills.sh)
+bredy-feature-flow
+
+# 2026-11-30 30일 동안 안 쓴 스킬(토큰 절약, 필요하면 줄을 지우고 sync-skills.sh)
+bredy-meme-reel
+
+# 2026-11-30 30일 동안 안 쓴 스킬(토큰 절약, 필요하면 줄을 지우고 sync-skills.sh)
+bredy-posthog-event
+
+# 2026-11-30 30일 동안 안 쓴 스킬(토큰 절약, 필요하면 줄을 지우고 sync-skills.sh)
+bredy-press-kit
+
+# 2026-11-30 30일 동안 안 쓴 스킬(토큰 절약, 필요하면 줄을 지우고 sync-skills.sh)
+bredy-region-check
+
+# 2026-11-30 30일 동안 안 쓴 스킬(토큰 절약, 필요하면 줄을 지우고 sync-skills.sh)
+naver-cafe-revamp
+
+# 2026-11-30 30일 동안 안 쓴 스킬(토큰 절약, 필요하면 줄을 지우고 sync-skills.sh)
+vercel-cost-diet
+
+# 2026-11-30 30일 동안 안 쓴 스킬(토큰 절약, 필요하면 줄을 지우고 sync-skills.sh)
+systematic-debugging
+
+# 2026-11-30 30일 동안 안 쓴 스킬(토큰 절약, 필요하면 줄을 지우고 sync-skills.sh)
+verification-before-completion
+
+# 2026-11-30 30일 동안 안 쓴 스킬(토큰 절약, 필요하면 줄을 지우고 sync-skills.sh)
+webapp-testing
