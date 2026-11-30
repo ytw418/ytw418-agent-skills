@@ -93,8 +93,11 @@ function fillNick(text, nick) {
   return (nick ? text.replaceAll("{닉네임}", nick) : text.replace(/ ?\{닉네임\}(님| 운영진님)?/, "")).split("\n");
 }
 
-function firstMessage(nick, kind, left) {
+function firstMessage(nick, kind, left, source = "") {
+  // 동네업체(출처 place:<id>): {업체}=업체명(닉네임 칸), {링크}=그 업체 페이지
+  const place = /^place:(\d+)$/.exec(source);
   let text = template(kind).replaceAll("{남은자리}", String(left));
+  if (place) text = text.replaceAll("{업체}", nick).replaceAll("{링크}", `https://bredy.app/places/${place[1]}`);
   text = nick ? text.replaceAll("{닉네임}", nick) : text.replace(/ ?\{닉네임\}(님| 운영진님)?/, "");
   return text.split("\n");
 }
@@ -313,7 +316,7 @@ function candidates(n) {
   return rows
     .map((r) => {
       const [handle, nick = "", field = "", kind = ""] = r.split("\t");
-      return { handle, nick, field, kind };
+      return { handle, nick, field, kind, source: r.split("\t")[4] ?? "" };
     })
     .filter((t) => !only || only.split(",").includes(t.field))
     .slice(0, n);
@@ -356,7 +359,7 @@ async function cmdSend(want) {
         result.existing.push(t.handle);
         continue;
       }
-      let lines = firstMessage(t.nick, t.kind, left);
+      let lines = firstMessage(t.nick, t.kind, left, t.source);
       let invite = null;
       if (lines.some((l) => l.includes("{초대링크}"))) {
         invite = DRY ? "DRYRUN00" : await newInviteCode();
