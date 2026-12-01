@@ -28,10 +28,9 @@ DML = re.compile(r"^\s*(WITH\b.*?\)\s*)?(INSERT|UPDATE|DELETE)\b", re.I | re.S)
 
 def strip_literals(sql: str) -> str:
     """주석·문자열·따옴표 식별자를 비운다. 'REVOKED' 같은 값이 금지어로 잡히지 않게."""
-    sql = re.sub(r"--[^\n]*", " ", sql)
-    sql = re.sub(r"/\*.*?\*/", " ", sql, flags=re.S)
-    sql = re.sub(r"'(?:[^']|'')*'", "''", sql)
-    return re.sub(r'"(?:[^"]|"")*"', '""', sql)
+    # 왼쪽부터 한 번에 — 'http://xn--abc' 처럼 문자열 안의 -- 를 주석으로 보지 않게(2026-12-01)
+    tok = re.compile(r"'(?:[^']|'')*'|\"(?:[^\"]|\"\")*\"|--[^\n]*|/\*.*?\*/", re.S)
+    return tok.sub(lambda m: {"'": "''", '"': '""'}.get(m.group(0)[0], " "), sql)
 
 
 def split_statements(sql: str) -> list[str]:
@@ -128,6 +127,7 @@ def self_test():
     assert check(split_statements("drop table x")), "DROP 을 막아야 함"
     assert check(split_statements("delete from x where id=1; truncate y")), "섞인 TRUNCATE 를 막아야 함"
     assert len(split_statements("update a set b='x;y' where id=1; select 1")) == 2
+    assert not check(split_statements("update a set b='http://xn--abc.kr/' where id=1")), "문자열 안 -- 는 주석이 아님"
     assert check(split_statements("select 1")), "바꾸는 문장 없으면 막아야 함"
     s = build_script(split_statements("update a set b=1 where id=2"), True, 1)
     assert "RETURNING 1" in s and "\\if :ok" in s
