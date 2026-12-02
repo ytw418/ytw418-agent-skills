@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: lead-magnet
 description: Generate lead magnet concepts grounded in live competitor research, then BUILD the chosen one, including working interactive apps (quiz, calculator, instant quote, AI-graded audit) with a capture gate, as well as written guides and checklists. Covers info products, SaaS, agencies and local service businesses (price calculators, repair-or-replace checkers, seasonal checklists, financing estimates), plus an automated free-report Zap. Use when someone wants more leads or subscribers, needs top-of-funnel ideas, or asks what to give away for free.
 when_to_use: lead magnet ideas for X, grow my email list, what freebie should I create, top of funnel for X, opt-in ideas, create a lead magnet, build my quiz, build a calculator, build a price calculator for my business, instant quote tool, repair or replace checker, seasonal checklist, free website report, build an audit tool, write a guide, build my checklist

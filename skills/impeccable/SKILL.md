@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: impeccable
 description: "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md)."
 version: 4.10.0

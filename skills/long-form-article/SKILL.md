@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: long-form-article
 description: Plans, researches and drafts one long guide (3,000 to 5,000 words) for an X Article, a LinkedIn article, a blog or a newsletter, with a point a reader could repeat, named and dated sources, a proven structure from the size of the gap to "start this week", copyable prompts or steps, an honest "what breaks", and optional images. Use when you want a long-form piece, a playbook, a masterplan or a definitive guide that becomes the go-to resource on a topic.
 when_to_use: write a long article, write an X article, write a LinkedIn article, write a long guide, write a playbook, masterplan, long-form post, definitive guide, write this up as an article, newsletter essay, deep dive, the go-to guide on, turn this into a long piece

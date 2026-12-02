@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: brand-voice
 description: Extracts or builds a falsifiable brand voice profile, backed by verbatim evidence from the brand's real content, that every other content skill reads, so output sounds like the brand instead of a model. Use when starting a project, when copy sounds generic or AI-written, when output must match a specific person or brand, or to check recently published content for voice drift.
 when_to_use: what's my voice, analyze my brand voice, make this sound like me, voice guide, brand personality, analyze my website, this sounds generic, this sounds like AI, voice drift check, is this on brand, define my voice

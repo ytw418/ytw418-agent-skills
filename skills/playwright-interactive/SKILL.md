@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: "playwright-interactive"
 description: "Persistent browser and Electron interaction through `js_repl` for fast iterative UI debugging."
 ---

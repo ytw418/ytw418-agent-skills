@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: hjjm-prd
 description: HJJM(개발 실행 오케스트레이션 하네스)이 요구하는 입력 계약 형식으로 PRD를 작성한다. 사용자와 기능, 화면 상태와 오류 처리, 예/아니오로 판정하는 수용 기준, 입력 식별값, 요구사항↔화면↔검사 추적표, 이슈 DAG(담당 파일·의존·필수 검사), Done 게이트까지 한 문서로 만든다. 사용자가 'PRD 만들어줘', 'HJJM PRD', '하네스용 기획서', '수용 기준 작성', '이슈 분해해줘', '기획을 실행 가능하게 정리' 등을 요청하거나, 기능 설명·Figma/.pen 디자인을 주고 검증 가능한 기획 문서를 원할 때 사용한다. 작성 후 요청 시 HJJM 실행 루프(Controller→Scheduler→Builder→Verifier→실행 원장)를 Workflow 스크립트로 돌릴 수 있다.
 ---
