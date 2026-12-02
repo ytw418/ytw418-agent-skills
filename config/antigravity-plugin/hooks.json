@@ -1,0 +1,30 @@
+{
+  "loop-guard": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 \"$HOME/.claude/hooks/loop-guard.py\"",
+        "timeout": 5
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/loop-guard.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 \"$HOME/.claude/hooks/loop-guard.py\"",
+        "timeout": 5
+      }
+    ]
+  }
+}
