@@ -45,6 +45,8 @@ check("커밋 메시지 속 'git push origin main' 은 통과", bash("git commit
 check("Play 출시 dry-run 은 통과", bash("node scripts/play-track-release.mjs release --track production --version-code 36 --dry-run"), "allow")
 check("Vercel 승격(MCP) 막음", run({"hook_event_name": "PreToolUse", "session_id": "s1",
                                      "tool_name": "mcp__claude_ai_Vercel__request_promote", "tool_input": {}}), "deny")
+check("Vercel 승격(UUID 접두 MCP) 막음", run({"hook_event_name": "PreToolUse", "session_id": "s1",
+                                     "tool_name": "mcp__12cb831e-4bd9-4b49-8cd5-e6f6822941d0__request_promote", "tool_input": {}}), "deny")
 # 이번 메시지에서 배포를 지시하면 풀린다
 prompt("그래 다하면 배포도해")
 check("배포 지시 뒤 코드푸시 통과", bash("npm run ota:update -- --message x"), "allow")

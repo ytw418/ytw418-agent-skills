@@ -47,7 +47,7 @@ DEPLOY_PATTERNS = [
     (r"\bgh\s+workflow\s+run\b[^\n]*(?:deploy|release|prod)", "배포 워크플로 실행"),
 ]
 PROD_BASES = {"main", "production", "cue/production"}
-MCP_DEPLOY = re.compile(r"mcp__(?:claude_ai_)?Vercel__(request_promote|request_rollback|approve_rolling_release_stage|"
+MCP_DEPLOY = re.compile(r"mcp__.+__(request_promote|request_rollback|approve_rolling_release_stage|"
                         r"start_rolling_release|complete_rolling_release|create_deployment)$")
 
 

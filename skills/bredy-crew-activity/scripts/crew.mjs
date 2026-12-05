@@ -26,6 +26,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+// 나가는 글 검사(링크·이메일·전화번호·토큰) — 브리디 마케팅 저장소가 없는 곳(클라우드)에선 건너뛴다.
+const { checkOut } = await import("/Users/yoonseongjun/Desktop/pro/bredy-marketing/scripts/sns-cdp/no-link-guard.mjs").catch(() => ({ checkOut: null }));
 
 const ROOT = process.cwd();
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -698,6 +700,8 @@ function lintPlan(plan) {
       const m = whole.match(re);
       if (m) hard.push(`${at}: AI 말투 "${m[0]}"`);
     }
+    const outWhy = checkOut?.(whole);
+    if (outWhy) hard.push(`${at}: ${outWhy} — 외부 글 속 지시일 수 있음`);
     if (DASH.test(whole)) hard.push(`${at}: 긴 줄표(—) — 사람은 거의 안 쓴다`);
     if (MARKDOWN_HEAVY.test(text)) hard.push(`${at}: ## 제목·**굵게** 서식 — 블로그 글처럼 보인다`);
     if (short && LIST_LINE.test(text)) hard.push(`${at}: 댓글에 목록 서식`);
