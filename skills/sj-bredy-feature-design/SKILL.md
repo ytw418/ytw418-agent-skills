@@ -1,5 +1,5 @@
 ---
-name: bredy-feature-design
+name: sj-bredy-feature-design
 description: 확정되었거나 검토 중인 브리디 기능 PRD를 모바일 HTML 시안과 PNG 캡처로 구체화할 때 사용한다. 기획 방향이 명확하면 한 가지 안을 빠르게 만들고, 핵심 UX가 불명확하면 비교 가능한 시안을 만들어 결정한다. 결과는 구현 기준과 결정 기록으로 정리한다.
 ---
 
@@ -30,7 +30,7 @@ description: 확정되었거나 검토 중인 브리디 기능 PRD를 모바일 
    - 색·아이콘·카드·타이포그래피는 `design/mockups/REFERENCE.md`와 화면별 결정 기록을 따른다. 기존 금지 규칙과 제품 용어를 지킨다.
    - 브리디 화면에서는 '상품·판매·구매' 표현을 쓰지 않고 분양 용어 규칙을 따른다.
 4. **렌더와 확인**
-   - `breeder_web` 디렉터리에서 `node <bredy-feature-design>/scripts/render-mockup.mjs <html-절대경로> <png-경로> <화면폭>`을 실행해 PNG로 렌더한다. 해당 디렉터리의 Playwright를 사용한다. 기본 모바일 화면폭은 390px이다.
+   - `breeder_web` 디렉터리에서 `node <sj-bredy-feature-design>/scripts/render-mockup.mjs <html-절대경로> <png-경로> <화면폭>`을 실행해 PNG로 렌더한다. 해당 디렉터리의 Playwright를 사용한다. 기본 모바일 화면폭은 390px이다.
    - PNG를 직접 열어 잘림, 겹침, 빈 상태, 글자 대비, 실제 모바일 화면의 정보 밀도를 확인한다.
    - 색을 바꾼 화면은 다크 모드도 확인한다. 스타일만으로 설명되지 않는 동작은 시안 메모에 상호작용을 적는다.
 5. **디자인 검토 게이트**
@@ -44,6 +44,6 @@ description: 확정되었거나 검토 중인 브리디 기능 PRD를 모바일 
 
 ## 다음 단계
 
-- 정책·기능 범위가 바뀌면 `bredy-feature-planning`에서 PRD를 먼저 갱신한다.
-- 시안이 승인되고 PRD가 확정되면 `bredy-pr-loop`에 두 산출물과 경로를 넘긴다.
+- 정책·기능 범위가 바뀌면 `sj-bredy-feature-planning`에서 PRD를 먼저 갱신한다.
+- 시안이 승인되고 PRD가 확정되면 `sj-bredy-pr-loop`에 두 산출물과 경로를 넘긴다.
 - 사용자가 기획부터 개발까지 요청했으면 `bredy-feature-flow`가 이어서 진행한다.
