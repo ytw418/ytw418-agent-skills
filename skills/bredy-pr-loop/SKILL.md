@@ -47,7 +47,7 @@ description: 브리디(breeder_web 웹·서버 + bredy_app 앱) PR 루프 — �
 | `next dev` + 웹 e2e·캡처, dev DB `migrate deploy`, 에뮬레이터 | 맥 프로(고장이면 에어), Remote Control |
 | 운영 배포·코드푸시 | 이 스킬에서 하지 않는다(사용자 "운영배포해" 때 배포 스킬) |
 
-- 맥에서는 **무거운 작업을 한 번에 하나**(AGENTS 로컬 CPU 보호). 시작 전 `sysctl vm.swapusage`. 띄운 서버·Metro·에뮬레이터는 PID·포트를 적어 두고 ③ 전에 끈다.
+- 맥에서는 **무거운 작업을 한 번에 하나**(AGENTS 로컬 자원 보호). 시작 전 `memory_pressure | tail -1` 의 free 가 30% 이상이면 시작한다. 스왑 수치는 기다리지 않는다(메모리가 풀려도 잘 안 내려간다, 2026-12-08 사용자). 모자라면 내가 띄운 것 중 끝난 것부터 끄고 다시 잰다. 띄운 서버·Metro·에뮬레이터는 PID·포트를 적어 두고 ③ 전에 끈다.
 - Vercel 프리뷰는 없다(2026-11-14). 프리뷰를 기다리거나 PR 에 적지 않는다. 판정은 항상 로컬이다.
 
 ## 3. 개발
@@ -57,6 +57,7 @@ description: 브리디(breeder_web 웹·서버 + bredy_app 앱) PR 루프 — �
 - 화면 문구는 용어표(분양·입양, '상품·판매' 금지)와 토스 말투(`design-toss-baseline`, `ux-copy-feedback`).
 - 앱다운 동작 우선(끌기·스크롤·키보드 네이티브). 웹을 그대로 베끼지 않는다.
 - 화면 코드 커밋에는 `Parity: both — <짝 PR>` 트레일러. 커밋·PR 은 한국어.
+- **웹 선배포 관문**: 앱이 짝 웹 PR 의 새·바뀐 API·필드에 기대면(웹이 아직 운영 전) 같은 앱 커밋에 `scripts/web-prereqs.json` 항목(`appHas`·`check`·`why`·`todo`, 형식은 `scripts/web-prereqs.mjs` 머리말)을 넣는다. `node scripts/web-prereqs.mjs` 가 그 항목을 안 됨(종료 코드 3)으로 보이면 맞게 넣은 것이다. 이 관문이 웹 운영 배포 전의 코드푸시(`ota-update.mjs`)·로컬 빌드(`android-local-build.sh`)를 막는다. 옛 운영 서버에서도 안 터지는 변경이면 넣지 않는다.
 
 ## 4. 정적 검사 (바뀐 경로만)
 
@@ -73,7 +74,8 @@ description: 브리디(breeder_web 웹·서버 + bredy_app 앱) PR 루프 — �
 
 - 실패는 `CHANGE`(내 변경) · `BASELINE`(원래 깨져 있음) · `ENVIRONMENT`(맥·네트워크) · `EXTERNAL`(CI 결제 한도·봇)으로 나눈다. `CHANGE` 만 고친다. 나머지는 보고에 한 줄.
 - 웹 `next dev` 를 띄운 채 typecheck 하지 않는다(`.next/dev/types` 오류) — 서버를 내리고 돌린다.
-- ③ 직전에 웹은 `npm run verify:ci` 를 **한 번** 통째로 돌린다(그 뒤 코드가 안 바뀌면 다시 안 돌린다).
+- ③ 직전에 웹은 `npm run verify:ci` 를 **한 번** 통째로 돌린다(그 뒤 코드가 안 바뀌면 다시 안 돌린다). 원격으로 돌려도 된다: `gh workflow run dev-to-main-quality.yml --ref <브랜치> -R ytw418/breeder_web`(약 10분, 로컬 자원 안 씀).
+- **푸시 전 타입 검사**: 앱은 GitHub Actions 가 없어 tsc 가 로컬뿐이다. 앱 커밋은 푸시 전에 `npx tsc --noEmit` 을 한 번 돌리고 통과한 SHA 만 푸시한다. 웹은 pre-push 훅(`core.hooksPath=.githooks`)이 푸시마다 로컬 `npm run typecheck` 를 돌린다 → 푸시도 무거운 작업으로 치고(2절 기준) 커밋을 모아 한 번만 푸시한다. 푸시가 됐으면 그 SHA 는 typecheck 를 통과한 것이니 따로 또 돌리지 않는다. `--no-verify` 는 사용자가 허락할 때만.
 
 ## 5. DB 마이그레이션이 있으면 (deep)
 
@@ -100,7 +102,7 @@ AGENTS 'dev 는 로컬에서 검증' 그대로: 맥에서 `npm run db:backup -- 
 - 오래 남을 흐름이면 임시 스크립트 대신 `e2e/<기능>.spec.ts` 로 남긴다.
 
 **앱** (맥, **에뮬레이터 한 대만**)
-- 스왑 20GB 미만이면 낮에도 띄운다. 넘으면 띄우지 않고 `ENVIRONMENT` 로 보고한다.
+- 2절 기준(`memory_pressure` free 30% 이상)이면 낮에도 띄운다. 끝난 내 서버·Metro·Playwright 를 먼저 끄고 다시 잰다. 다른 세션 작업 때문에 30분 넘게 못 맞추면 `ENVIRONMENT` 로 보고한다.
 - 다른 세션이 쓰는 에뮬레이터는 건드리지 않는다. 준비·조작은 `bredy-pr-loop/references/emulator.md`(bredy_qa, Metro 8097, 로컬 웹 3010 연결, 딥링크로 화면 열기)와 `bredy-smoke-test` 의 `droid.py`(라벨로 탭).
 - 쓰고 나면 Metro 를 내리고 `adb emu kill`.
 
@@ -134,6 +136,8 @@ AGENTS 'dev 는 로컬에서 검증' 그대로: 맥에서 `npm run db:backup -- 
 
 - [ ] head SHA = 마지막 검증 SHA
 - [ ] 웹 `verify:ci` 통과(또는 `BASELINE` 실패만, 근거 있음), 앱 tsc·lint·check:colors 통과
+- [ ] 앱 tsc 는 푸시한 SHA 에서 통과, 웹은 pre-push typecheck 를 거쳐 푸시됨
+- [ ] 앱이 새 웹 API 에 기대면 `scripts/web-prereqs.json` 관문 항목이 있음
 - [ ] e2e 시나리오 통과(웹, 앱 해당 시), 캡처가 마지막 화면 변경 이후 것
 - [ ] 디자인 게이트 통과(해당 시)
 - [ ] 막는 리뷰 코멘트 0개, 필수 CI 성공(또는 `EXTERNAL` 근거)
@@ -146,9 +150,10 @@ AGENTS 'dev 는 로컬에서 검증' 그대로: 맥에서 `npm run db:backup -- 
 1. 체크리스트를 끝 상태로 맞추고 **한 번만** 보고한다(80단어 안팎, 한국어):
    - 무엇이 됐는지 한 줄 + 최종 캡처 `![캡션](URL)` + 웹·앱 PR 링크
    - 고친 문제 수(리뷰 n건·e2e n건), 남은 것(있으면)
+   - 웹 선배포 관문을 넣었으면 '앱 코드푸시는 웹 운영 배포 뒤에만 된다' 한 줄
    - 끝 문장: "머지할까요?"
 2. 사용자가 "머지해"라고 하면 그 말이 승인이다. 웹 PR(→dev)·앱 PR(→master)을 저장소 관례대로 머지하고(최근 dev 는 merge commit) 결과를 한 줄로 알린다. 머지 승인 없이 머지하지 않는다.
-3. 운영 배포·앱 코드푸시는 이 스킬이 아니다. 사용자가 "운영배포해" 하면 배포 스킬로 넘어간다(웹이 운영에 나가기 전 앱 OTA 금지).
+3. 운영 배포·앱 코드푸시는 이 스킬이 아니다. 사용자가 "운영배포해" 하면 배포 스킬로 넘어간다(웹이 운영에 나가기 전 앱 OTA 금지 — 3절 관문이 막는다).
 4. 기능 결정·PR·dev 테스트 데이터 id 는 프로젝트 메모리에, 새로 겪은 함정은 기존 메모리에 덧붙인다.
 
 ## 13. 하지 않는 것
