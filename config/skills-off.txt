@@ -45,7 +45,6 @@ vercel-cost-diet
 systematic-debugging
 
 # 2026-11-30 30일 동안 안 쓴 스킬(토큰 절약, 필요하면 줄을 지우고 sync-skills.sh)
-verification-before-completion
 
 # 2026-11-30 30일 동안 안 쓴 스킬(토큰 절약, 필요하면 줄을 지우고 sync-skills.sh)
 webapp-testing
