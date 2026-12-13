@@ -1,5 +1,5 @@
 ---
-name: bredy-pr-loop
+name: sj-bredy-pr-loop
 description: 브리디(breeder_web 웹·서버 + bredy_app 앱) PR 루프 — 기획·시안이 정해진 기능이나 이미 열린 브리디 PR 을 개발→독립 리뷰→수정→e2e(웹 Playwright·앱 에뮬레이터 1대)→수정 반복으로 머지 직전까지 만들고 캡처 한 장과 "머지할까요?"만 묻는다. 사용자가 "PR 루프", "pr루프 돌려", "prworkflowloop", "pr-completion-loop 처럼", "루프 돌려서 머지 직전까지", "리뷰·e2e까지 알아서 반복", "끝까지 처리해", "PR #N 마무리해"라고 하면 쓴다. 브리디가 아닌 회사(allibee) 저장소는 pr-completion-loop 를 쓴다. 기획·시안 단계(bredy-feature-flow·hjjm-prd), 배포만(breeder-web-deploy·bredy-app-deploy), 문구 한 줄 수정에는 쓰지 않는다.
 ---
 
@@ -97,13 +97,13 @@ AGENTS 'dev 는 로컬에서 검증' 그대로: 맥에서 `npm run db:backup -- 
 
 **웹** (맥, 워크트리)
 - `npx next dev -p 3010` 을 백그라운드로 띄우고 ③까지 유지한다(캡처마다 껐다 켜지 않는다).
-- 기존 스펙이 맞으면 `npx playwright test e2e/<관련>.spec.ts --trace off`. 새 흐름은 `bredy-pr-loop/assets/web-e2e-template.mjs` 를 `.tmp-<기능>-e2e.mjs` 로 복사해 채운다(테스트 계정 토큰, 실행마다 꼬리표 TAG). 끝나면 임시 파일을 지운다.
+- 기존 스펙이 맞으면 `npx playwright test e2e/<관련>.spec.ts --trace off`. 새 흐름은 `sj-bredy-pr-loop/assets/web-e2e-template.mjs` 를 `.tmp-<기능>-e2e.mjs` 로 복사해 채운다(테스트 계정 토큰, 실행마다 꼬리표 TAG). 끝나면 임시 파일을 지운다.
 - 모바일 뷰포트 390×844. 색을 바꿨으면 다크도.
 - 오래 남을 흐름이면 임시 스크립트 대신 `e2e/<기능>.spec.ts` 로 남긴다.
 
 **앱** (맥, **에뮬레이터 한 대만**)
 - 2절 기준(`memory_pressure` free 30% 이상)이면 낮에도 띄운다. 끝난 내 서버·Metro·Playwright 를 먼저 끄고 다시 잰다. 다른 세션 작업 때문에 30분 넘게 못 맞추면 `ENVIRONMENT` 로 보고한다.
-- 다른 세션이 쓰는 에뮬레이터는 건드리지 않는다. 준비·조작은 `bredy-pr-loop/references/emulator.md`(bredy_qa, Metro 8097, 로컬 웹 3010 연결, 딥링크로 화면 열기)와 `bredy-smoke-test` 의 `droid.py`(라벨로 탭).
+- 다른 세션이 쓰는 에뮬레이터는 건드리지 않는다. 준비·조작은 `sj-bredy-pr-loop/references/emulator.md`(bredy_qa, Metro 8097, 로컬 웹 3010 연결, 딥링크로 화면 열기)와 `bredy-smoke-test` 의 `droid.py`(라벨로 탭).
 - 쓰고 나면 Metro 를 내리고 `adb emu kill`.
 
 **테스트 데이터**: 공유 dev DB 다. 내가 만든 행만 id 로 지우고, id 는 보고에 적는다.
