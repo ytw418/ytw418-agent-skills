@@ -21,7 +21,7 @@
 
 `browser-scenario`를 실행할 때 role·label·text·CSS 값 기반 `expect` 등 어서션으로 먼저 판정할 수 있으면 그것으로 게이트 결과를 확정한다. 어서션이 이미 pass/fail을 가렸으면 그 결과를 기록하고, 스크린샷은 최종 사용자 증빙 1장으로만 남긴다 — 매 recheck 라운드마다 새로 찍지 않는다.
 
-시각적 비교가 필요해 `figma-browser-verification`을 호출했다면 해당 스킬의 `compare-visuals.sh`가 `comparison.txt`에 쓰는 `ssim_score`/`verdict`를 먼저 읽는다. recheck 라운드에서 `verdict=PASS_SKIP_IMAGES`면 side-by-side·overlay·diff 이미지를 열지 않는다. 최초 비교 라운드에는 이 게이트를 적용하지 않는다(작은 누락 요소가 전체 점수를 가릴 수 있음).
+시안 대조(SKILL 4.4)는 최초 라운드에만 전체 상태를 본다. recheck 라운드에서는 차이 목록에 있던 위치와 이번 diff가 닿은 화면만 다시 본다.
 
 ## 로컬 캐시 하네스
 
