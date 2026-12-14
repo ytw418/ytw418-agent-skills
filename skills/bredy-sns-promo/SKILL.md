@@ -19,7 +19,7 @@ description: 브리디에 올라온 무료 분양글·진행 중 경매를 골�
 - 경매: `curl -s "https://bredy.app/api/auctions?page=1&size=3&status=진행중"`. 진행 중인 것만 홍보한다(끝난 경매는 의미가 없다). 마감 시각은 KST 로 바꿔 적는다.
 
 ## 2. 카드 만들기 — 도감 카드 틀 (2026-11-10 사용자 A안 채택, `docs/instagram-brand.md`)
-피드 카드는 전부 `cards/feed-card.mjs` 하나로 만든다(옛 `simple-card.mjs`·`auction.mjs`·`promo.mjs` 는 쓰지 않는다). 종이색 바탕 위 흰 카드, 경매만 검정 카드, 주황은 가격·강조 단어·pill 에만. 마스코트·AI 이미지·버튼 모양 금지.
+피드 카드는 전부 `cards/feed-card.mjs` 하나로 만든다(옛 `simple-card.mjs`·`auction.mjs`·`promo.mjs` 는 쓰지 않는다). 종이색 바탕 위 흰 카드, 경매만 검정 카드, 주황은 가격·강조 단어·pill 에만. 마스코트·AI 이미지·버튼 모양 금지. (여러 장짜리 정보 카드뉴스는 이 틀이 아니라 `bredy-cardnews` 스킬 — 마스코트를 쓴다, 2026-12-12)
 ```bash
 node cards/feed-card.mjs product <분양글 id> output/<폴더>      # 01.png 카드 + 02~.png 추가 사진(캐러셀)
 node cards/feed-card.mjs auction <경매 id> output/<폴더>        # 검정 카드, 마감·시작가 자동(끝난 경매는 멈춤)
