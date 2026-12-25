@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: programmatic-seo
 description: Validate, build, and ship a programmatic SEO library (one template × one dataset → 50-500 pages that each earn their existence with unique data). Use when a keyword pattern repeats across a modifier set (x for [industry], [city] x, x vs y, x alternatives, x integrations) and pages should be generated from data instead of written one at a time. A local service business that wants town or service-area pages uses /service-area-pages instead.
 when_to_use: programmatic seo, pseo, generate pages from data, build 100 landing pages, integration pages, comparison pages, data-driven location pages, alternatives pages, glossary pages, template pages, scale seo pages

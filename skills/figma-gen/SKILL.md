@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: figma-implementation-rules
 description: 피그마 링크 기반 UI 구현 시 기획 텍스트 확인, 기존 컴포넌트/유사 디자인 재사용, 색상·폰트·아이콘의 1:1 일치, 피그마에 없는 요소 임의 생성 금지 규칙을 강제한다.
 ---

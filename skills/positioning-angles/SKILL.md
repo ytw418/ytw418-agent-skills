@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: positioning-angles
 description: Find the angle and the offer that make something sell. Researches what competitors say and pay to say, mines their bad reviews for the fears nobody answers, reads how jaded the market is, then writes 3-5 angles with one starred. Shipped lines use only verified facts, and a stronger idea the business can't back yet goes on a To make this true list with what it would take. Has a local-service mode (job types, map-pack competitors, trade guarantees). Use when launching a product or service, building an offer or lead magnet, before writing a page, or when marketing isn't converting.
 when_to_use: find angles for X, how should I position X, what's the hook, why isn't this selling, we sound like everyone else, make this stand out, differentiate this, what offer should we run, write a guarantee, what makes us different, positioning for my plumbing company
