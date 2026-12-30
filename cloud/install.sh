@@ -8,6 +8,12 @@ REPO="$(dirname "$HERE")"
 mkdir -p "$HOME/.claude"
 # 1) 전역 지침: 맥 ~/.claude/CLAUDE.md 와 같은 원본(config/CLAUDE.md)
 [ -e "$HOME/.claude/CLAUDE.md" ] || ln -s "$REPO/config/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+# 1-2) 브리디·sj 스킬: 레포 밖에서 연 세션도 쓰게 사용자 스킬 폴더에 잇는다
+mkdir -p "$HOME/.claude/skills"
+for d in "$REPO"/skills/bredy-* "$REPO"/skills/sj-* "$REPO"/skills/breeder-web-deploy; do
+  t="$HOME/.claude/skills/$(basename "$d")"
+  [ -d "$d" ] && [ ! -e "$t" ] && ln -sfn "$d" "$t"
+done
 # 2) 레포 훅 중계(db-guard·pr-guard·parity-guard·dev-local-guard·hands-off-guard)
 python3 - "$HERE/repo-hooks.py" "$REPO/config/hooks" <<'PY'
 import json, os, sys
@@ -32,4 +38,4 @@ for ev, matcher, cmd in entries:
     arr.append(g)
 json.dump(s, open(p, "w"), ensure_ascii=False, indent=2)
 PY
-echo "[bredy-cloud] 훅 중계·전역 지침 연결 완료"
+echo "[bredy-cloud] 훅 중계·전역 지침·스킬 연결 완료"

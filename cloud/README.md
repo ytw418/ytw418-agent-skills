@@ -12,6 +12,13 @@
 if [ -f ytw418-agent-skills/cloud/install.sh ]; then bash ytw418-agent-skills/cloud/install.sh; fi
 ```
 
+이 레포를 붙이지 않은 프로젝트(예: dive)에서 스킬까지 쓰려면 설정 스크립트에서 받아서 돌린다(공개 레포라 로그인 없이 된다):
+
+```bash
+git clone --depth 1 https://github.com/ytw418/ytw418-agent-skills "$HOME/ytw418-agent-skills" && bash "$HOME/ytw418-agent-skills/cloud/install.sh"
+```
+
+- 스킬: `skills/bredy-*`·`sj-*`·`breeder-web-deploy` 를 `~/.claude/skills` 에 잇는다.
 - `repo-hooks.py`: 레포 훅을 `CLAUDE_PROJECT_DIR=<레포>` 로 대신 돌린다. 클라우드 Vercel 도구 이름(`mcp__Vercel__`)도 맥 이름(`mcp__claude_ai_Vercel__`)처럼 맞춘다.
 - `../config/hooks/`: 맥 `~/.claude/hooks` 에서 가져온 전역 훅. prod-deploy-guard 는 클라우드 Vercel 이름과 GitHub MCP 머지(main 대상)도 막게 고쳤다.
 - `../config/CLAUDE.md`: 맥 `~/.claude/CLAUDE.md` 원본(맥은 심링크).
